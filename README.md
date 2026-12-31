@@ -1,159 +1,102 @@
 # ML Algorithms Comparer
 
-This project was developed as part of the **INF7370 – Machine Learning** course. It focuses on the **implementation, evaluation, and comparison of multiple supervised learning algorithms** on both **balanced and imbalanced datasets**.
-
-The goal is to understand how different models behave under varying data distributions, particularly in the context of **classification problems involving class imbalance**.
+A comparative supervised machine learning benchmark evaluating six classification algorithms across both **balanced** and **heavily imbalanced (`1:20`)** datasets. The repository implements an end-to-end tabular pipeline—from feature extraction and standardization to cross-metric model evaluation and undersampling analysis.
 
 ---
 
-## Project Objectives
+## Project Overview
 
-- Implement and analyze multiple **classification algorithms**
-- Compare their performance using standard metrics:
-  - Accuracy
-  - Precision / Recall
-  - F1-score
-  - AUC (ROC Curve)
-- Study the impact of **class imbalance** on model performance
-- Apply **data preprocessing and feature engineering techniques**
-- Evaluate and interpret model results
-
----
-
-## Algorithms Implemented
-
-- Decision Tree  
-- Bagging  
-- AdaBoost  
-- Gradient Boosting  
-- Random Forest  
-- Naive Bayes  
-
-These models were evaluated on:
-- Balanced dataset  
-- Imbalanced dataset (minority class detection)
-
----
-
-## Key Findings
-
-- **Ensemble methods** (Bagging, Gradient Boosting, Random Forest) achieved the best performance on balanced data  
-- **Class imbalance significantly reduces recall** for the minority class  
-- **Random Forest and Gradient Boosting** are more robust to imbalance  
-- **Naive Bayes performed the worst** across most metrics  
-- Proper handling of imbalance is crucial for real-world applications  
+| Specification | Details |
+| :--- | :--- |
+| **Task** | Supervised binary/multi-class classification under balanced and imbalanced regimes |
+| **Algorithms Benchmarked** | Decision Tree, Bagging, AdaBoost, Gradient Boosting, Random Forest, Naive Bayes |
+| **Imbalance Scenario** | `1:20` minority-to-majority ratio, mitigated via Random Undersampling |
+| **Evaluation Metrics** | Accuracy, Precision, Recall, F1-Score, ROC Curve & AUC |
+| **Stack** | Python · Scikit-learn · Pandas · NumPy · Matplotlib |
 
 ---
 
 ## Data Processing Pipeline
 
-- Data cleaning and preparation  
-- Feature engineering  
-- Train/test split  
-- **Z-score normalization** using `StandardScaler`  
-- Export of processed datasets to CSV  
-
----
-
-## Handling Class Imbalance
-
-- Ratio: **1:20 (minority vs majority class)**  
-- Technique used: **Random UnderSampling**  
-
----
-
-## Repository Structure
-
-```
-ML-Algorithms-Comparer/
-│
-├── INF7370_H25_TP1_Francois_et_Martial.pdf
-├── caracteristiques.csv
-│
-├── calcul_des_caracteristiques.py
-├── analyse_comparative_algorithme.py
-├── analyse_classe_desequilibre.py
-│
-└── README.md
-```
-
----
-
-## How to Run
-
-```bash
-git clone https://github.com/your-username/ML-Algorithms-Comparer.git
-cd ML-Algorithms-Comparer
-
-pip install pandas numpy scikit-learn matplotlib
-
-python calcul_des_caracteristiques.py
-python analyse_comparative_algorithme.py
-python analyse_classe_desequilibre.py
-```
-
----
-
-## Evaluation Metrics
-
-- Accuracy  
-- Precision  
-- Recall  
-- F1-score  
-- ROC Curve & AUC  
+1. **Data Cleaning & Feature Engineering:** Extracts structured numerical features (`calcul_des_caracteristiques.py`) and exports processed feature tables to CSV (`caracteristiques.csv`).
+2. **Train/Test Splitting:** Partitions the feature matrix for leakage-free evaluation.
+3. **Feature Standardization:** Applies Z-score normalization via `StandardScaler` fit on training partitions.
+4. **Class Imbalance Handling:** Evaluates minority-class degradation at a `1:20` class ratio and benchmarks **Random Undersampling** to recover minority-class recall.
 
 ---
 
 ## Results Overview
 
-| Algorithm           | Balanced Performance | Imbalanced Robustness |
-|--------------------|--------------------|----------------------|
-| Decision Tree      | Good               | Moderate             |
-| Bagging            | Very Good          | Good                 |
-| AdaBoost           | Good               | Moderate             |
-| Gradient Boosting  | Excellent          | Excellent            |
-| Random Forest      | Excellent          | Excellent            |
-| Naive Bayes        | Poor               | Poor                 |
+| Algorithm | Balanced Performance | Imbalanced Robustness |
+| :--- | :---: | :---: |
+| **Gradient Boosting** [4] | Excellent | Excellent |
+| **Random Forest** [3] | Excellent | Excellent |
+| **Bagging** [1] | Very Good | Good |
+| **Decision Tree** | Good | Moderate |
+| **AdaBoost** [2] | Good | Moderate |
+| **Naive Bayes** | Poor | Poor |
+
+### Key Findings
+- **Ensemble dominance:** Bagging, Gradient Boosting, and Random Forest consistently outperformed single-estimator baselines on balanced splits.
+- **Imbalance sensitivity:** Introducing a `1:20` skew severely degraded minority-class recall across simpler classifiers, masking failures when evaluated on accuracy alone.
+- **Robustness under skew:** Random Forest and Gradient Boosting maintained the strongest precision–recall and ROC-AUC stability under class imbalance, whereas Naive Bayes underperformed across most metrics.
 
 ---
 
-## Report
+## Repository Structure
 
-See full report: `INF7370_H25_TP1_Francois_et_Martial.pdf`
-
----
-
-## Technologies Used
-
-- Python  
-- Scikit-learn  
-- Pandas  
-- NumPy  
-- Matplotlib  
+```text
+ML-Algorithms-Comparer/
+├── caracteristiques.csv              # Extracted feature dataset
+├── calcul_des_caracteristiques.py    # Feature extraction and preprocessing pipeline
+├── analyse_comparative_algorithme.py # Multi-algorithm training and metric comparison
+├── analyse_classe_desequilibre.py    # 1:20 class-imbalance study and undersampling analysis
+└── README.md                         # Project documentation
+```
 
 ---
 
-## thors
+## Quick Start
 
-- Francois Gonothi Toure  
-- Martial Zachée Kaljob Kollo  
+```bash
+git clone [https://github.com/gtfrans2re/ML-Algorithms-Comparer.git](https://github.com/gtfrans2re/ML-Algorithms-Comparer.git)
+cd ML-Algorithms-Comparer
+
+python -m venv .venv && source .venv/bin/activate
+pip install pandas numpy scikit-learn matplotlib
+
+# 1. Extract and export features
+python calcul_des_caracteristiques.py
+
+# 2. Run balanced multi-algorithm benchmark
+python analyse_comparative_algorithme.py
+
+# 3. Run imbalanced (1:20) and undersampling evaluation
+python analyse_classe_desequilibre.py
+```
 
 ---
 
 ## Future Improvements
 
-- Hyperparameter tuning (GridSearch / RandomSearch)  
-- Advanced imbalance techniques (SMOTE, cost-sensitive learning)  
-- Deep Learning approaches  
-- Larger datasets  
+- **Hyperparameter Optimization:** Systematic tuning via `GridSearchCV` / `RandomizedSearchCV` or Bayesian search.
+- **Advanced Imbalance Strategies:** Benchmark **SMOTE** [5], class-weighted cost-sensitive losses, and precision–recall threshold calibration.
+- **Model & Dataset Scaling:** Extend the benchmark to larger tabular datasets and gradient-boosted frameworks (XGBoost / LightGBM) or neural tabular baselines.
 
 ---
 
-## Final Note
+## References
 
-This project highlights the importance of:
-- Choosing the right algorithm  
-- Properly preprocessing data  
-- Handling class imbalance effectively  
+1. Breiman, L. (1996). *Bagging Predictors*. Machine Learning, 24(2), 123–140.
+2. Freund, Y., & Schapire, R. E. (1997). *A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting*. Journal of Computer and System Sciences, 55(1), 119–139.
+3. Breiman, L. (2001). *Random Forests*. Machine Learning, 45(1), 5–32.
+4. Friedman, J. H. (2001). *Greedy Function Approximation: A Gradient Boosting Machine*. The Annals of Statistics, 29(5), 1189–1232.
+5. Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). *SMOTE: Synthetic Minority Over-sampling Technique*. Journal of Artificial Intelligence Research, 16, 321–357.
+6. Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research, 12, 2825–2830.
 
-These are critical steps for building **robust real-world machine learning systems**.
+---
+
+## Contributors
+
+- **Francois Gonothi Toure** ([@gtfrans2re](https://github.com/gtfrans2re))
+- **Martial Zachée Kaljob Kollo** ([@kaljob](https://github.com/kaljob))
